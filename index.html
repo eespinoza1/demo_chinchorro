@@ -1,0 +1,378 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chinchorro: paquetes y posadas en Venezuela</title>
+<meta name="description" content="Demo de Chinchorro: paquetes de viaje por Venezuela con posada, traslado y comida.">
+<!-- Es una demo: quita esta línea cuando quieras aparecer en Google -->
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-3 -9 48 48' fill='none' stroke='%23B8234A' stroke-width='5' stroke-linecap='round'%3E%3Cpath d='M3 4Q21 18 39 4M3 4Q21 34 39 4M3 4Q21 50 39 4'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<style>
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,Inter,system-ui,sans-serif;color:#1B1B1F;background:#fff;-webkit-font-smoothing:antialiased}
+*{box-sizing:border-box}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{text-wrap:balance;font-weight:700;letter-spacing:-0.035em}
+p{text-wrap:pretty}
+a{color:#B8234A}a:hover{color:#8E1636}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid #B8234A;outline-offset:3px}
+.osc :focus-visible{outline-color:#fff}
+.riel{scrollbar-width:none}.riel::-webkit-scrollbar{display:none}
+@media(max-width:760px){.nav{display:none!important}.full{flex-basis:100%!important}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<template id="plantilla">
+<div style="width: 100%; background: #ffffff">
+
+<header style="position: sticky; top: 0; z-index: 10; background: rgba(255,255,255,.88); backdrop-filter: blur(20px)">
+  <div style="max-width: 1240px; margin: 0 auto; padding: 0 20px; height: 60px; display: flex; align-items: center; justify-content: space-between; gap: 20px">
+    <a href="#inicio" style="display: flex; align-items: center; gap: 9px; min-height: 44px; text-decoration: none; color: #1B1B1F; font-weight: 700; font-size: 20px; letter-spacing: -0.03em">
+      <svg aria-hidden="true" width="30" height="21" viewBox="0 0 42 30" fill="none" stroke="#B8234A" stroke-width="4" stroke-linecap="round"><path d="M3 4Q21 18 39 4"></path><path d="M3 4Q21 34 39 4"></path><path d="M3 4Q21 50 39 4"></path></svg>
+      <span>Chinchorro</span>
+    </a>
+    <nav class="nav" style="display: flex; gap: 32px; font-size: 15px; font-weight: 500">
+      <a href="#paquetes" style="color: #1B1B1F; text-decoration: none; padding: 14px 0">Paquetes</a>
+      <a href="#viaje" style="color: #1B1B1F; text-decoration: none; padding: 14px 0">Tu viaje</a>
+      <a href="#calificaciones" style="color: #1B1B1F; text-decoration: none; padding: 14px 0">Calificaciones</a>
+      <a href="#posaderos" style="color: #1B1B1F; text-decoration: none; padding: 14px 0">Posaderos</a>
+    </nav>
+    <a href="#paquetes" style="display: flex; align-items: center; min-height: 44px; padding: 0 20px; border-radius: 22px; background: #B8234A; color: #ffffff; text-decoration: none; font-size: 15px; font-weight: 600">Ver paquetes</a>
+  </div>
+</header>
+
+<section id="inicio" class="osc" onPointerMove="{{ moverFondo }}" aria-label="Destinos destacados" style="position: relative; overflow: hidden; height: 840px; background: #0A3A5C; color: #ffffff">
+  <sc-for list="{{ portada }}" as="p" hint-placeholder-count="4">
+    <div style="position: absolute; inset: 0; opacity: {{ p.op }}; transition: opacity .9s ease"><img src="{{ p.foto }}" alt="" style="display: block; object-fit: cover; object-position: {{ p.foco }}; position: absolute; left: -3%; top: -3%; width: 106%; height: 106%; transform: translate(var(--px, 0px), var(--py, 0px)); transition: transform .5s ease-out"></div>
+  </sc-for>
+  <div style="position: absolute; inset: 0; background: linear-gradient(rgba(8,12,30,.62), rgba(8,12,30,.3) 34%, rgba(8,12,30,0) 62%)"></div>
+  <div style="position: relative; height: 100%; max-width: 1240px; margin: 0 auto; padding: clamp(48px, 6vw, 76px) 20px 112px; display: flex; flex-direction: column; justify-content: space-between; gap: 24px">
+    <div>
+      <h1 style="font-size: clamp(50px, 9vw, 118px); line-height: .96; letter-spacing: -0.055em">Venezuela, de cerca.</h1>
+      <p style="font-size: clamp(19px, 2vw, 24px); line-height: 1.4; font-weight: 500; max-width: 25em; margin-top: 20px">Paquetes completos con posada, traslado y comida. Págalos en bolívares o en dólares.</p>
+    </div>
+    <div style="display: flex; flex-wrap: wrap; gap: 20px; align-items: end; justify-content: space-between">
+      <div class="full" style="flex: 0 1 380px; background: #ffffff; color: #1B1B1F; border-radius: 26px; padding: 24px; box-shadow: 0 2px 4px rgba(8,12,30,.2), 0 14px 28px rgba(8,12,30,.28), 0 40px 80px rgba(8,12,30,.42)">
+        <p style="font-size: 16px; color: #55555C">{{ hero.lugar }}, {{ hero.dias }} días</p>
+        <p style="font-size: 27px; font-weight: 700; letter-spacing: -0.035em; line-height: 1.1; margin-top: 4px">{{ hero.titulo }}</p>
+        <div style="display: flex; align-items: center; gap: 8px; margin-top: 10px; font-size: 16px"><span style="position: relative; display: inline-block; width: 90px; height: 18px; flex: none"><svg aria-hidden="true" width="90" height="18" viewBox="0 0 100 20" fill="#D9D9DE" style="display: block; flex: none"><path transform="translate(0 0)" d="M10 1.500l2.600 5.500 6 .8-4.400 4.200 1.100 6L10 15.100 4.700 18l1.100-6L1.400 7.800l6-.8z"></path><path transform="translate(20 0)" d="M10 1.500l2.600 5.500 6 .8-4.400 4.200 1.100 6L10 15.100 4.700 18l1.100-6L1.400 7.800l6-.8z"></path><path transform="translate(40 0)" d="M10 1.500l2.600 5.500 6 .8-4.400 4.200 1.100 6L10 15.100 4.700 18l1.100-6L1.400 7.800l6-.8z"></path><path transform="translate(60 0)" d="M10 1.500l2.600 5.500 6 .8-4.400 4.200 1.100 6L10 15.100 4.700 18l1.100-6L1.400 7.800l6-.8z"></path><path transform="translate(80 0)" d="M10 1.500l2.600 5.500 6 .8-4.400 4.200 1.100 6L10 15.100 4.700 18l1.100-6L1.400 7.800l6-.8z"></path></svg><span style="position: absolute; left: 0; top: 0; height: 18px; width: {{ hero.pct }}; overflow: hidden"><svg aria-hidden="true" width="90" height="18" viewBox="0 0 100 20" fill="#F5A800" style="display: block; flex: none"><path transform="translate(0 0)" d="M10 1.500l2.600 5.500 6 .8-4.400 4.200 1.100 6L10 15.100 4.700 18l1.100-6L1.400 7.800l6-.8z"></path><path transform="translate(20 0)" d="M10 1.500l2.600 5.500 6 .8-4.400 4.200 1.100 6L10 15.100 4.700 18l1.100-6L1.400 7.800l6-.8z"></path><path transform="translate(40 0)" d="M10 1.500l2.600 5.500 6 .8-4.400 4.200 1.100 6L10 15.100 4.700 18l1.100-6L1.400 7.800l6-.8z"></path><path transform="translate(60 0)" d="M10 1.500l2.600 5.500 6 .8-4.400 4.200 1.100 6L10 15.100 4.700 18l1.100-6L1.400 7.800l6-.8z"></path><path transform="translate(80 0)" d="M10 1.500l2.600 5.500 6 .8-4.400 4.200 1.100 6L10 15.100 4.700 18l1.100-6L1.400 7.800l6-.8z"></path></svg></span></span><strong>{{ hero.nota }}</strong><span style="color: #55555C">({{ hero.votos }})</span></div>
+        <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 18px">
+          <p style="font-size: 15px; color: #55555C"><strong style="display: block; font-size: 28px; color: #1B1B1F; letter-spacing: -0.04em; line-height: 1.1">${{ hero.usd }}</strong>por persona</p>
+          <button type="button" onClick="{{ hero.ver }}" style="min-height: 48px; padding: 0 22px; border: 0; border-radius: 24px; background: #B8234A; color: #ffffff; font-weight: 600; box-shadow: 0 1px 0 rgba(255,255,255,.35) inset, 0 10px 20px rgba(184,35,74,.36)">Ver itinerario</button>
+        </div>
+      </div>
+      <div class="nav" style="display: flex; align-items: end; gap: 12px">
+        <sc-for list="{{ portada }}" as="p" hint-placeholder-count="4">
+          <button type="button" onClick="{{ p.mostrar }}" aria-label="{{ p.lugar }}" aria-pressed="{{ p.activo }}" style="width: 104px; padding: 0; border: 3px solid {{ p.borde }}; border-radius: 18px; overflow: hidden; background: #ffffff; color: #1B1B1F; box-shadow: 0 12px 28px rgba(8,12,30,.42)"><img src="{{ p.mini }}" alt="" style="display: block; object-fit: cover; object-position: {{ p.foco }}; width: 100%; height: 76px"><span style="display: block; font-size: 14px; font-weight: 600; padding: 7px 4px 8px">{{ p.lugar }}</span></button>
+        </sc-for>
+      </div>
+      <div style="display: flex; gap: 10px">
+        <button type="button" onClick="{{ heroAtras }}" aria-label="Destino anterior" style="width: 48px; height: 48px; flex: none; border: 0; border-radius: 24px; background: #ffffff; display: grid; place-items: center"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="#1B1B1F" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 3L5 9l6 6"></path></svg></button>
+        <button type="button" onClick="{{ pausar }}" aria-label="{{ textoPausa }}" style="width: 48px; height: 48px; border: 0; border-radius: 24px; background: #ffffff; display: grid; place-items: center"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" fill="#1B1B1F"><path d="{{ iconoPausa }}"></path></svg></button>
+        <button type="button" onClick="{{ heroSigue }}" aria-label="Destino siguiente" style="width: 48px; height: 48px; flex: none; border: 0; border-radius: 24px; background: #ffffff; display: grid; place-items: center"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="#1B1B1F" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3l6 6-6 6"></path></svg></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div style="position: relative; z-index: 2; max-width: 1080px; margin: -52px auto 0; padding: 0 20px">
+  <div style="background: #ffffff; border-radius: 28px; padding: 14px; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; box-shadow: 0 18px 50px rgba(20,24,50,.18)">
+    <div style="flex: 1 1 170px; padding: 6px 14px"><label for="destino" style="display: block; font-size: 14px; font-weight: 600">Destino</label>
+      <select id="destino" value="{{ destino }}" onChange="{{ ponDestino }}" style="width: 100%; height: 44px; border: 0; background: transparent; font-size: 17px; color: #55555C"><option value="">Todos</option><option value="Los Roques">Los Roques</option><option value="Mérida">Mérida</option><option value="Canaima">Canaima</option><option value="Los Llanos">Los Llanos</option><option value="Choroní">Choroní</option><option value="Morrocoy">Morrocoy</option></select></div>
+    <div style="flex: 1 1 170px; padding: 6px 14px"><label for="plan" style="display: block; font-size: 14px; font-weight: 600">¿Con quién vas?</label>
+      <select id="plan" value="{{ plan }}" onChange="{{ ponPlan }}" style="width: 100%; height: 44px; border: 0; background: transparent; font-size: 17px; color: #55555C"><option value="">Con cualquiera</option><option value="Pareja">En pareja</option><option value="Familia">En familia</option><option value="Panas">Con los panas</option></select></div>
+    <div style="flex: 1 1 170px; padding: 6px 14px"><label for="tope" style="display: block; font-size: 14px; font-weight: 600">Precio por persona</label>
+      <select id="tope" value="{{ tope }}" onChange="{{ ponTope }}" style="width: 100%; height: 44px; border: 0; background: transparent; font-size: 17px; color: #55555C"><option value="9999">Cualquiera</option><option value="150">Hasta $150</option><option value="300">Hasta $300</option><option value="450">Hasta $450</option></select></div>
+    <button class="full" type="button" onClick="{{ buscar }}" style="flex: 1 1 180px; min-height: 58px; border: 0; border-radius: 18px; background: #1B1B1F; color: #ffffff; font-size: 17px; font-weight: 600">Buscar paquetes</button>
+  </div>
+</div>
+
+<section id="paquetes" style="padding: clamp(72px, 9vw, 120px) 0 0; scroll-margin-top: 20px">
+  <div style="padding: 0 max(20px, calc((100% - 1200px) / 2)); display: flex; align-items: end; justify-content: space-between; gap: 24px">
+    <div><h2 style="font-size: clamp(36px, 5.2vw, 64px); line-height: 1.03">Paquetes para salir ya.</h2><p style="font-size: 19px; color: #55555C; margin-top: 12px">Precio por persona, con todo lo que ves incluido.</p></div>
+    <div class="nav" style="display: flex; gap: 10px"><button type="button" onClick="{{ atras }}" aria-label="Paquetes anteriores" style="width: 48px; height: 48px; flex: none; border: 0; border-radius: 24px; background: #EDEDF0; display: grid; place-items: center"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="#1B1B1F" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 3L5 9l6 6"></path></svg></button><button type="button" onClick="{{ adelante }}" aria-label="Más paquetes" style="width: 48px; height: 48px; flex: none; border: 0; border-radius: 24px; background: #EDEDF0; display: grid; place-items: center"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="#1B1B1F" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3l6 6-6 6"></path></svg></button></div>
+  </div>
+  <sc-if value="{{ vacio }}" hint-placeholder-val="{{ false }}">
+    <div style="margin: 36px max(20px, calc((100% - 1200px) / 2)) 0; padding: 40px; border-radius: 28px; background: #F4F4F6"><p style="font-size: 20px; font-weight: 600">No hay paquetes con esos filtros.</p><button type="button" onClick="{{ limpiar }}" style="min-height: 48px; margin-top: 16px; padding: 0 22px; border: 0; border-radius: 24px; background: #1B1B1F; color: #ffffff; font-weight: 600">Quitar filtros</button></div>
+  </sc-if>
+  <div id="riel" class="riel" tabindex="0" role="region" aria-label="Paquetes" style="display: flex; gap: 22px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 0 max(20px, calc((100% - 1200px) / 2)); padding: 36px max(20px, calc((100% - 1200px) / 2)) 84px">
+    <sc-for list="{{ paquetes }}" as="p" hint-placeholder-count="6">
+      <article style="flex: 0 0 min(84vw, 385px); scroll-snap-align: start; perspective: 1100px" onPointerMove="{{ p.inclinar }}" onPointerLeave="{{ p.soltar }}">
+       <div style="height: 100%; display: flex; flex-direction: column; border-radius: 32px; background: #ffffff; transform-style: preserve-3d; transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform .25s ease-out; box-shadow: 0 0 0 1px rgba(20,24,50,.05), 0 2px 4px rgba(20,24,50,.07), 0 12px 24px rgba(20,24,50,.1), 0 34px 60px rgba(20,24,50,.16)">
+        <div style="position: relative; margin: 12px 12px 0; height: 300px; border-radius: 24px; transform: translateZ(34px); box-shadow: 0 10px 18px rgba(20,24,50,.22), 0 24px 40px rgba(20,24,50,.2)">
+          <div style="position: absolute; inset: 0; border-radius: 24px; overflow: hidden"><img src="{{ p.mini }}" alt="{{ p.alt }}" style="display: block; object-fit: cover; object-position: {{ p.foco }}; position: absolute; left: -5%; top: -5%; width: 110%; height: 110%; transform: translate(var(--fx, 0px), var(--fy, 0px)); transition: transform .25s ease-out"><div style="position: absolute; inset: 0; border-radius: 24px; box-shadow: inset 0 1px 0 rgba(255,255,255,.5), inset 0 -50px 60px rgba(8,12,30,.3)"></div></div>
+          <span style="position: absolute; left: 14px; top: 14px; padding: 8px 14px; border-radius: 18px; background: #ffffff; font-size: 14px; font-weight: 600; transform: translateZ(26px); box-shadow: 0 6px 14px rgba(8,12,30,.3)">{{ p.duracion }}</span>
+        </div>
+        <div style="padding: 22px 24px 24px; display: flex; flex-direction: column; flex: 1">
+          <div style="display: flex; justify-content: space-between; gap: 10px; font-size: 16px"><span style="color: #55555C">{{ p.lugar }}</span><span style="display: flex; align-items: center; gap: 5px; white-space: nowrap"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 20 20" fill="#F5A800"><path d="M10 1.500l2.600 5.500 6 .8-4.400 4.200 1.100 6L10 15.100 4.700 18l1.100-6L1.400 7.800l6-.8z"></path></svg><strong>{{ p.nota }}</strong><span style="color: #55555C">({{ p.votos }})</span></span></div>
+          <h3 style="font-size: 27px; line-height: 1.1; margin-top: 6px">{{ p.titulo }}</h3>
+          <ul style="list-style: none; margin: 16px 0 22px; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px 12px; font-size: 15px">
+            <sc-for list="{{ p.incluye }}" as="x" hint-placeholder-count="4"><li style="display: flex; gap: 8px; align-items: center"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#B8234A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M3 8.500l3.500 3.500L13 4.500"></path></svg><span>{{ x }}</span></li></sc-for>
+          </ul>
+          <div style="margin-top: auto; display: flex; align-items: center; justify-content: space-between; gap: 12px">
+            <p style="font-size: 15px; color: #55555C"><strong style="display: block; font-size: 32px; line-height: 1.05; color: #1B1B1F; letter-spacing: -0.045em">${{ p.usd }}</strong>por persona</p>
+            <button type="button" onClick="{{ p.ver }}" style="min-height: 48px; padding: 0 22px; border: 0; border-radius: 24px; background: #B8234A; color: #ffffff; font-weight: 600; box-shadow: 0 1px 0 rgba(255,255,255,.35) inset, 0 10px 20px rgba(184,35,74,.36)">Ver itinerario</button>
+          </div>
+        </div>
+       </div>
+      </article>
+    </sc-for>
+  </div>
+</section>
+
+<section id="viaje" style="padding: clamp(20px, 3vw, 44px) 20px 0; scroll-margin-top: 0">
+  <div style="max-width: 1200px; margin: 0 auto; border-radius: 34px; overflow: hidden; background: #FFE9D6; display: flex; flex-wrap: wrap; box-shadow: 0 4px 10px rgba(20,24,50,.07), 0 40px 80px rgba(20,24,50,.18)">
+    <div style="flex: 1 1 440px; min-width: 0; position: relative; min-height: 420px">
+      <img src="{{ sel.foto }}" alt="{{ sel.alt }}" style="display: block; object-fit: cover; object-position: {{ sel.foco }}; position: absolute; inset: 0; width: 100%; height: 100%">
+      <div style="position: absolute; inset: 0; background: linear-gradient(rgba(8,12,30,.66), rgba(8,12,30,0) 48%)"></div>
+      <div style="position: relative; padding: clamp(26px, 4vw, 44px); color: #ffffff">
+        <p style="font-size: 18px; font-weight: 500">{{ sel.lugar }}, {{ sel.dias }} días</p>
+        <h2 style="font-size: clamp(38px, 5vw, 60px); line-height: 1; margin-top: 8px">{{ sel.titulo }}</h2>
+      </div>
+    </div>
+    <div style="flex: 1 1 480px; min-width: 0; padding: clamp(26px, 4vw, 48px)">
+      <h3 style="font-size: 26px">Tu viaje, día por día</h3>
+      <ol style="list-style: none; margin: 20px 0 0; padding: 0">
+        <sc-for list="{{ sel.plan }}" as="d" hint-placeholder-count="3">
+          <li style="display: flex; gap: 18px; padding: 14px 0; border-top: 1px solid #E8C4A6"><strong style="flex: none; width: 58px; font-size: 17px; color: #A31C40">Día {{ d.n }}</strong><span style="font-size: 17px; line-height: 1.45">{{ d.t }}</span></li>
+        </sc-for>
+      </ol>
+      <div style="background: #ffffff; border-radius: 26px; padding: clamp(18px, 2.4vw, 26px); margin-top: 18px; box-shadow: 0 2px 4px rgba(120,60,20,.08), 0 20px 44px rgba(120,60,20,.2)">
+        <div style="display: flex; flex-wrap: wrap; gap: 14px; justify-content: space-between; align-items: center">
+          <div style="display: flex; align-items: center; gap: 8px">
+            <button type="button" onClick="{{ menos }}" aria-label="Quitar una persona" style="width: 46px; height: 46px; border: 0; border-radius: 23px; background: #EDEDF0; font-size: 24px; line-height: 1">−</button>
+            <span style="font-size: 17px; font-weight: 600; min-width: 6em; text-align: center">{{ gente }}</span>
+            <button type="button" onClick="{{ mas }}" aria-label="Agregar una persona" style="width: 46px; height: 46px; border: 0; border-radius: 23px; background: #EDEDF0; font-size: 24px; line-height: 1">+</button>
+          </div>
+          <p style="font-size: 16px; color: #55555C">Total del grupo <strong style="color: #1B1B1F">{{ total }}</strong></p>
+        </div>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(112px, 1fr)); gap: 6px; margin-top: 16px">
+          <sc-for list="{{ metodos }}" as="m" hint-placeholder-count="4"><button type="button" onClick="{{ m.elegir }}" aria-pressed="{{ m.activo }}" style="min-height: 46px; padding: 0 8px; border: 0; border-radius: 14px; background: {{ m.fondo }}; color: {{ m.tinta }}; font-size: 15px; font-weight: 600; white-space: nowrap">{{ m.nombre }}</button></sc-for>
+        </div>
+        <p style="font-size: 16px; color: #55555C; margin-top: 20px">Cada quien paga su parte</p>
+        <p aria-live="polite" style="font-size: clamp(42px, 5.4vw, 62px); font-weight: 700; letter-spacing: -0.055em; line-height: 1.05; white-space: nowrap">{{ parte }}</p>
+        <p style="font-size: 15px; color: #55555C; margin-top: 4px">{{ aviso }}</p>
+        <button type="button" onClick="{{ reservar }}" style="width: 100%; min-height: 56px; margin-top: 18px; border: 0; border-radius: 28px; background: #B8234A; color: #ffffff; font-size: 18px; font-weight: 600">Reservar paquete</button>
+        <sc-if value="{{ listo }}" hint-placeholder-val="{{ false }}"><p role="status" style="margin-top: 14px; font-weight: 600; line-height: 1.45">Paquete reservado: {{ sel.titulo }}, {{ gente }}. Es una demo, no se cobró nada.</p></sc-if>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="calificaciones" class="osc" style="margin-top: clamp(72px, 9vw, 120px); background: #14193A; color: #ffffff; padding: clamp(72px, 9vw, 120px) 0">
+  <div style="max-width: 1240px; margin: 0 auto; padding: 0 20px">
+    <h2 style="font-size: clamp(36px, 5.2vw, 64px); line-height: 1.03; max-width: 14em">Calificado por quien ya durmió ahí.</h2>
+    <p style="font-size: 19px; line-height: 1.45; color: #C3C8E6; margin-top: 14px; max-width: 34em">Solo opina quien completó su estadía. Y no hay una sola nota: también se califican la luz, el agua y la señal.</p>
+    <div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 32px">
+      <sc-for list="{{ pestanas }}" as="t" hint-placeholder-count="6"><button type="button" onClick="{{ t.elegir }}" aria-pressed="{{ t.activo }}" style="min-height: 46px; padding: 0 20px; border: 0; border-radius: 23px; background: {{ t.fondo }}; color: {{ t.tinta }}; font-weight: 600">{{ t.lugar }}</button></sc-for>
+    </div>
+    <div style="display: flex; flex-wrap: wrap; gap: 20px; margin-top: 24px">
+      <div style="flex: 1 1 500px; min-width: 0; border-radius: 30px; background: #232A56; box-shadow: inset 0 1px 0 rgba(255,255,255,.13), 0 20px 44px rgba(3,5,20,.5); padding: clamp(24px, 3.4vw, 42px); display: flex; flex-wrap: wrap; gap: 24px 44px; align-items: center">
+        <div style="flex: 0 1 190px">
+          <p aria-live="polite" style="font-size: clamp(92px, 10vw, 132px); font-weight: 700; letter-spacing: -0.07em; line-height: .95">{{ cal.nota }}</p>
+          <div style="margin-top: 12px"><span style="position: relative; display: inline-block; width: 140px; height: 28px; flex: none"><svg aria-hidden="true" width="140" height="28" viewBox="0 0 100 20" fill="#4A5285" style="display: block; flex: none"><path transform="translate(0 0)" d="M10 1.500l2.600 5.500 6 .8-4.400 4.200 1.100 6L10 15.100 4.700 18l1.100-6L1.400 7.800l6-.8z"></path><path transform="translate(20 0)" d="M10 1.500l2.600 5.500 6 .8-4.400 4.200 1.100 6L10 15.100 4.700 18l1.100-6L1.400 7.800l6-.8z"></path><path transform="translate(40 0)" d="M10 1.500l2.600 5.500 6 .8-4.400 4.200 1.100 6L10 15.100 4.700 18l1.100-6L1.400 7.800l6-.8z"></path><path transform="translate(60 0)" d="M10 1.500l2.600 5.500 6 .8-4.400 4.200 1.100 6L10 15.100 4.700 18l1.100-6L1.400 7.800l6-.8z"></path><path transform="translate(80 0)" d="M10 1.500l2.600 5.500 6 .8-4.400 4.200 1.100 6L10 15.100 4.700 18l1.100-6L1.400 7.800l6-.8z"></path></svg><span style="position: absolute; left: 0; top: 0; height: 28px; width: {{ cal.pct }}; overflow: hidden"><svg aria-hidden="true" width="140" height="28" viewBox="0 0 100 20" fill="#F5A800" style="display: block; flex: none"><path transform="translate(0 0)" d="M10 1.500l2.600 5.500 6 .8-4.400 4.200 1.100 6L10 15.100 4.700 18l1.100-6L1.400 7.800l6-.8z"></path><path transform="translate(20 0)" d="M10 1.500l2.600 5.500 6 .8-4.400 4.200 1.100 6L10 15.100 4.700 18l1.100-6L1.400 7.800l6-.8z"></path><path transform="translate(40 0)" d="M10 1.500l2.600 5.500 6 .8-4.400 4.200 1.100 6L10 15.100 4.700 18l1.100-6L1.400 7.800l6-.8z"></path><path transform="translate(60 0)" d="M10 1.500l2.600 5.500 6 .8-4.400 4.200 1.100 6L10 15.100 4.700 18l1.100-6L1.400 7.800l6-.8z"></path><path transform="translate(80 0)" d="M10 1.500l2.600 5.500 6 .8-4.400 4.200 1.100 6L10 15.100 4.700 18l1.100-6L1.400 7.800l6-.8z"></path></svg></span></span></div>
+          <p style="margin-top: 10px; color: #C3C8E6">{{ cal.votos }} opiniones</p>
+        </div>
+        <div style="flex: 1 1 250px; min-width: 0; display: flex; flex-direction: column; gap: 15px">
+          <sc-for list="{{ cal.barras }}" as="b" hint-placeholder-count="5"><div><div style="display: flex; justify-content: space-between; font-size: 16px; font-weight: 500"><span>{{ b.nombre }}</span><strong>{{ b.valor }}</strong></div><div style="height: 8px; border-radius: 4px; background: #4A5285; margin-top: 7px; overflow: hidden"><div style="height: 8px; border-radius: 4px; background: #F5A800; width: {{ b.ancho }}; transition: width .5s ease"></div></div></div></sc-for>
+        </div>
+      </div>
+      <div style="flex: 1 1 380px; min-width: 0; border-radius: 30px; background: #ffffff; color: #1B1B1F; box-shadow: 0 24px 56px rgba(3,5,20,.55); padding: clamp(24px, 3.4vw, 38px)">
+        <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px"><h3 style="font-size: 27px">Califica tu estadía</h3><strong aria-live="polite" style="font-size: 27px; letter-spacing: -0.04em; color: #B8234A">{{ miNota }}</strong></div>
+        <div style="margin-top: 14px">
+          <sc-for list="{{ filas }}" as="f" hint-placeholder-count="5"><div style="display: flex; align-items: center; justify-content: space-between; gap: 6px; border-top: 1px solid #E6E6EA"><span style="font-size: 16px; font-weight: 500">{{ f.nombre }}</span><span style="display: flex; flex: none"><sc-for list="{{ f.estrellas }}" as="e" hint-placeholder-count="5"><button type="button" onClick="{{ e.poner }}" aria-label="{{ e.texto }}" aria-pressed="{{ e.activo }}" style="width: 36px; height: 48px; padding: 0; border: 0; background: transparent; display: grid; place-items: center"><svg aria-hidden="true" width="27" height="27" viewBox="0 0 20 20" fill="{{ e.color }}"><path d="M10 1.500l2.600 5.500 6 .8-4.400 4.200 1.100 6L10 15.100 4.700 18l1.100-6L1.400 7.800l6-.8z"></path></svg></button></sc-for></span></div></sc-for>
+        </div>
+        <button type="button" onClick="{{ publicar }}" style="width: 100%; min-height: 54px; margin-top: 12px; border: 0; border-radius: 27px; background: #1B1B1F; color: #ffffff; font-size: 17px; font-weight: 600">Publicar calificación</button>
+        <p role="status" style="margin-top: 12px; font-size: 15px; color: #55555C; min-height: 1.500em">{{ mensaje }}</p>
+      </div>
+    </div>
+  </div>
+  <div style="padding: 56px max(20px, calc((100% - 1200px) / 2)) 0; display: flex; align-items: end; justify-content: space-between; gap: 20px"><div><h3 style="font-size: clamp(26px, 3vw, 36px)">Lo que se cuenta al volver</h3><p style="color: #C3C8E6; margin-top: 8px">Reseñas y notas de ejemplo para esta demo.</p></div><div class="nav" style="display: flex; gap: 10px"><button type="button" onClick="{{ resAtras }}" aria-label="Reseñas anteriores" style="width: 48px; height: 48px; flex: none; border: 0; border-radius: 24px; background: #ffffff; display: grid; place-items: center"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="#1B1B1F" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 3L5 9l6 6"></path></svg></button><button type="button" onClick="{{ resSigue }}" aria-label="Más reseñas" style="width: 48px; height: 48px; flex: none; border: 0; border-radius: 24px; background: #ffffff; display: grid; place-items: center"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="#1B1B1F" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3l6 6-6 6"></path></svg></button></div></div>
+  <div id="resenas" class="riel" tabindex="0" role="region" aria-label="Reseñas" style="display: flex; gap: 18px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 0 max(20px, calc((100% - 1200px) / 2)); padding: 26px max(20px, calc((100% - 1200px) / 2)) 60px">
+    <sc-for list="{{ resenas }}" as="r" hint-placeholder-count="6">
+      <article style="flex: 0 0 min(84vw, 390px); scroll-snap-align: start; border-radius: 26px; background: #232A56; box-shadow: inset 0 1px 0 rgba(255,255,255,.13), 0 20px 44px rgba(3,5,20,.5); padding: 26px; display: flex; flex-direction: column; gap: 16px">
+        <span style="position: relative; display: inline-block; width: 110px; height: 22px; flex: none"><svg aria-hidden="true" width="110" height="22" viewBox="0 0 100 20" fill="#4A5285" style="display: block; flex: none"><path transform="translate(0 0)" d="M10 1.500l2.600 5.500 6 .8-4.400 4.200 1.100 6L10 15.100 4.700 18l1.100-6L1.400 7.800l6-.8z"></path><path transform="translate(20 0)" d="M10 1.500l2.600 5.500 6 .8-4.400 4.200 1.100 6L10 15.100 4.700 18l1.100-6L1.400 7.800l6-.8z"></path><path transform="translate(40 0)" d="M10 1.500l2.600 5.500 6 .8-4.400 4.200 1.100 6L10 15.100 4.700 18l1.100-6L1.400 7.800l6-.8z"></path><path transform="translate(60 0)" d="M10 1.500l2.600 5.500 6 .8-4.400 4.200 1.100 6L10 15.100 4.700 18l1.100-6L1.400 7.800l6-.8z"></path><path transform="translate(80 0)" d="M10 1.500l2.600 5.500 6 .8-4.400 4.200 1.100 6L10 15.100 4.700 18l1.100-6L1.400 7.800l6-.8z"></path></svg><span style="position: absolute; left: 0; top: 0; height: 22px; width: {{ r.pct }}; overflow: hidden"><svg aria-hidden="true" width="110" height="22" viewBox="0 0 100 20" fill="#F5A800" style="display: block; flex: none"><path transform="translate(0 0)" d="M10 1.500l2.600 5.500 6 .8-4.400 4.200 1.100 6L10 15.100 4.700 18l1.100-6L1.400 7.800l6-.8z"></path><path transform="translate(20 0)" d="M10 1.500l2.600 5.500 6 .8-4.400 4.200 1.100 6L10 15.100 4.700 18l1.100-6L1.400 7.800l6-.8z"></path><path transform="translate(40 0)" d="M10 1.500l2.600 5.500 6 .8-4.400 4.200 1.100 6L10 15.100 4.700 18l1.100-6L1.400 7.800l6-.8z"></path><path transform="translate(60 0)" d="M10 1.500l2.600 5.500 6 .8-4.400 4.200 1.100 6L10 15.100 4.700 18l1.100-6L1.400 7.800l6-.8z"></path><path transform="translate(80 0)" d="M10 1.500l2.600 5.500 6 .8-4.400 4.200 1.100 6L10 15.100 4.700 18l1.100-6L1.400 7.800l6-.8z"></path></svg></span></span>
+        <p style="font-size: 19px; line-height: 1.45; font-weight: 500">{{ r.texto }}</p>
+        <div style="margin-top: auto; display: flex; align-items: center; gap: 14px"><img src="{{ r.p.mini }}" alt="" style="display: block; object-fit: cover; object-position: {{ r.p.foco }}; width: 54px; height: 54px; border-radius: 27px; flex: none"><p style="line-height: 1.35"><strong style="display: block">{{ r.lugar }}</strong><span style="color: #C3C8E6; font-size: 15px">{{ r.quien }}</span></p></div>
+      </article>
+    </sc-for>
+  </div>
+</section>
+
+<section id="posaderos" class="osc" style="background: #B8234A; color: #ffffff; padding: clamp(72px, 9vw, 120px) 20px">
+  <div style="max-width: 1200px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 40px 72px; align-items: center">
+    <div style="flex: 1 1 440px; min-width: 0">
+      <h2 style="font-size: clamp(36px, 5.2vw, 64px); line-height: 1.03">¿Tienes posada? Mira lo que puede darte.</h2>
+      <div style="display: flex; flex-direction: column; gap: 14px; margin-top: 32px; max-width: 460px">
+        <div><label for="noches" style="font-size: 18px; font-weight: 600">{{ ocupadas }} noches ocupadas al mes</label><input id="noches" type="range" min="1" max="30" value="{{ ocupadas }}" onInput="{{ ponOcupadas }}" onChange="{{ ponOcupadas }}" style="display: block; width: 100%; height: 44px; margin: 0; accent-color: #FFC531"></div>
+        <div><label for="tarifa" style="font-size: 18px; font-weight: 600">${{ tarifa }} por noche</label><input id="tarifa" type="range" min="20" max="250" step="5" value="{{ tarifa }}" onInput="{{ ponTarifa }}" onChange="{{ ponTarifa }}" style="display: block; width: 100%; height: 44px; margin: 0; accent-color: #FFC531"></div>
+      </div>
+    </div>
+    <div style="flex: 1 1 400px; min-width: 0"><p aria-live="polite" style="font-size: clamp(104px, 15vw, 200px); font-weight: 700; letter-spacing: -0.07em; line-height: .95; color: #FFD666">{{ ganancia }}</p><p style="font-size: 21px; margin-top: 12px">al mes, con {{ comision }}% de comisión ya descontado.</p></div>
+  </div>
+</section>
+
+<footer style="max-width: 1240px; margin: 0 auto; padding: 32px 20px 44px; display: flex; flex-wrap: wrap; gap: 8px 32px; justify-content: space-between; font-size: 15px; color: #55555C">
+  <p>Chinchorro, versión de demostración</p>
+  <p>Paquetes, precios, tasa, notas y comisión de ejemplo. Imágenes de destinos generadas con IA.</p>
+</footer>
+</div>
+</template>
+<script>
+// Motor mínimo: pinta la plantilla y actualiza solo lo que cambia.
+class DCLogic {
+  setState(o) { Object.assign(this.state, o); if (!this.pendiente) { this.pendiente = true; queueMicrotask(() => { this.pendiente = false; pintar(); }); } }
+}
+const leer = (o, r) => r.split('.').reduce((a, k) => (a == null ? a : a[k]), o);
+const HUECO = /{{\s*([\w.]+)\s*}}/g, SOLO = /^{{\s*([\w.]+)\s*}}$/;
+const texto = (t, d) => t.replace(HUECO, (_, r) => leer(d, r) ?? '');
+function expandir(nodo, datos, salida) {
+  for (const n of nodo.childNodes) {
+    if (n.nodeType === 3) salida.push({ t: texto(n.data, datos) });
+    else if (n.nodeType !== 1) continue;
+    else if (n.localName === 'sc-for') {
+      const como = n.getAttribute('as');
+      for (const x of leer(datos, n.getAttribute('list').match(SOLO)[1])) expandir(n, { ...datos, [como]: x }, salida);
+    } else if (n.localName === 'sc-if') {
+      if (leer(datos, n.getAttribute('value').match(SOLO)[1])) expandir(n, datos, salida); else salida.push({ t: '' });
+    } else {
+      const v = { e: n.localName, ns: n.namespaceURI, a: {}, on: {}, h: [] };
+      for (const { name, value } of n.attributes) {
+        if (name.startsWith('on')) v.on[name.slice(2)] = leer(datos, value.match(SOLO)[1]);
+        else v.a[name] = texto(value, datos);
+      }
+      expandir(n, datos, v.h);
+      salida.push(v);
+    }
+  }
+  return salida;
+}
+function crear(v) {
+  if ('t' in v) return document.createTextNode(v.t);
+  const el = document.createElementNS(v.ns, v.e);
+  el._a = {}; el._on = {};
+  aplicar(el, v);
+  return el;
+}
+function aplicar(el, v) {
+  for (const k in v.a) if (el._a[k] !== v.a[k]) el.setAttribute(k, v.a[k]);
+  el._a = v.a;
+  for (const k in v.on) if (!el._on[k]) el.addEventListener(k, (e) => el._on[k](e));
+  el._on = v.on;
+  hijos(el, v.h);
+  if ((v.e === 'input' || v.e === 'select') && 'value' in v.a && el.value !== v.a.value) el.value = v.a.value;
+}
+function hijos(el, lista) {
+  lista.forEach((v, i) => {
+    const n = el.childNodes[i];
+    if (!n) el.appendChild(crear(v));
+    else if ('t' in v && n.nodeType === 3) { if (n.data !== v.t) n.data = v.t; }
+    else if (!('t' in v) && n.nodeType === 1 && n.localName === v.e) aplicar(n, v);
+    else el.replaceChild(crear(v), n);
+  });
+  while (el.childNodes.length > lista.length) el.lastChild.remove();
+}
+
+// Contenido y lógica de la landing: aquí se editan paquetes, precios y reseñas.
+const CATS = ['Limpieza', 'Luz y agua', 'Señal', 'Trato', 'Comida'];
+const PAQUETES = [
+  { lugar: 'Los Roques', titulo: 'Cayos y langosta', dias: 3, noches: 2, usd: 390, planes: ['Pareja', 'Panas'], incluye: ['Vuelo ida y vuelta', 'Posada', 'Tres comidas', 'Lancha a cayos'], cats: [4.9, 4.7, 4.3, 5, 4.9], votos: 128,
+    itin: ['Vuelo desde Maiquetía, almuerzo en Gran Roque y tarde en Madrisquí.', 'Lancha a Cayo de Agua con cava, sombrilla y almuerzo en la arena.', 'Snorkel temprano, cierre con langosta en temporada y vuelo de regreso.'],
+    alt: 'Lancha sobre el agua cristalina de un cayo', foto: 'img/los-roques.jpg', mini: 'img/los-roques-tarjeta.jpg', foco: '64% 60%' },
+  { lugar: 'Mérida', titulo: 'Páramo y chimenea', dias: 4, noches: 3, usd: 160, planes: ['Pareja', 'Familia'], incluye: ['Cabaña con chimenea', 'Desayuno andino', 'Teleférico', 'Traslados'], cats: [4.8, 4.8, 4.6, 4.9, 4.7], votos: 94,
+    itin: ['Llegada, pisca andina y noche de chimenea en la cabaña.', 'Subida en el teleférico Mukumbarí y tarde en el centro de Mérida.', 'Laguna de Mucubají, frailejones y chocolate caliente en Apartaderos.', 'Desayuno con arepa de trigo y regreso.'],
+    alt: 'Casa de piedra iluminada entre frailejones y picos nevados', foto: 'img/merida.jpg', mini: 'img/merida-tarjeta.jpg', foco: '68% 50%' },
+  { lugar: 'Canaima', titulo: 'Rumbo al Salto Ángel', dias: 4, noches: 3, usd: 520, planes: ['Panas', 'Pareja'], incluye: ['Vuelo a Canaima', 'Campamento', 'Todas las comidas', 'Curiara y guía'], cats: [4.7, 4.5, 3.8, 5, 4.8], votos: 76,
+    itin: ['Vuelo desde Puerto Ordaz y paseo por la laguna de Canaima.', 'Curiara río arriba y noche en hamaca frente al salto.', 'Caminata al mirador del Salto Ángel y regreso al campamento.', 'Salto El Sapo por detrás de la cortina de agua y vuelo de vuelta.'],
+    alt: 'Salto de agua que cae de un tepuy sobre la selva', foto: 'img/canaima.jpg', mini: 'img/canaima-tarjeta.jpg', foco: '66% 30%' },
+  { lugar: 'Los Llanos', titulo: 'Safari en el hato', dias: 3, noches: 2, usd: 280, planes: ['Familia', 'Panas'], incluye: ['Hato con piscina', 'Todas las comidas', 'Safari y paseo en bote', 'Traslado desde Apure'], cats: [4.8, 4.6, 4.2, 5, 5], votos: 63,
+    itin: ['Traslado desde San Fernando, parrilla llanera y contrapunteo.', 'Safari al amanecer: chigüires, babas y corocoras. Atardecer en bote.', 'Paseo a caballo, desayuno criollo y regreso.'],
+    alt: 'Chigüires y corocoras junto a una laguna al atardecer', foto: 'img/los-llanos.jpg', mini: 'img/los-llanos-tarjeta.jpg', foco: '74% 60%' },
+  { lugar: 'Choroní', titulo: 'Tambor y cacao', dias: 3, noches: 2, usd: 120, planes: ['Panas', 'Pareja'], incluye: ['Posada colonial', 'Desayuno criollo', 'Peñero a Chuao', 'Ruta del cacao'], cats: [4.6, 4.4, 4.4, 4.9, 4.7], votos: 152,
+    itin: ['Llegada por Henri Pittier, tarde en Playa Grande y noche de tambor.', 'Peñero a Chuao, recorrido del cacao y almuerzo de pescado.', 'Mañana de río o playa y regreso.'],
+    alt: 'Calle empedrada con casas coloniales y montaña al fondo', foto: 'img/choroni.jpg', mini: 'img/choroni-tarjeta.jpg', foco: '42% 50%' },
+  { lugar: 'Morrocoy', titulo: 'De cayo en cayo', dias: 2, noches: 1, usd: 95, planes: ['Familia', 'Panas', 'Pareja'], incluye: ['Posada en Tucacas', 'Desayuno', 'Peñero todo el día', 'Estacionamiento'], cats: [4.5, 4.5, 4.7, 4.8, 4.4], votos: 187,
+    itin: ['Peñero a Cayo Sombrero, parada en la piscina natural y atardecer.', 'Mañana en Playa Mero, almuerzo de pescado y regreso.'],
+    alt: 'Aguas claras con una lengua de arena y un cayo al fondo', foto: 'img/morrocoy.jpg', mini: 'img/morrocoy.jpg', foco: '50% 40%' }
+];
+const RESENAS = [
+  { i: 0, pct: '100%', quien: 'Viaje en pareja', texto: 'La lancha salió puntual y el almuerzo en Cayo de Agua ya venía incluido. No sacamos la cartera ni una vez.' },
+  { i: 4, pct: '80%', quien: 'Viaje con amigos', texto: 'Se fue la luz el sábado y la planta arrancó sola. Tal como decía la ficha. El WiFi, solo en el patio.' },
+  { i: 1, pct: '100%', quien: 'Viaje en familia', texto: 'Los niños vieron nieve de lejos y chimenea de cerca. El desayuno andino vale el viaje.' },
+  { i: 2, pct: '100%', quien: 'Viaje con amigos', texto: 'Dormir en hamaca oyendo el salto no se explica. Avisen a la familia: no hay señal por dos días.' },
+  { i: 5, pct: '80%', quien: 'Viaje en familia', texto: 'Pagamos entre seis por pago móvil y nadie tuvo que perseguir a nadie. Lleguen temprano al muelle.' },
+  { i: 3, pct: '100%', quien: 'Viaje en familia', texto: 'Contamos más de cien chigüires antes del desayuno. Los guías conocen cada caño.' }
+];
+class Component extends DCLogic {
+  state = { h: 0, auto: true, destino: '', plan: '', tope: '9999', i: 0, metodo: 'Pago móvil', personas: 4, listo: false, c: 0, mia: [0, 0, 0, 0, 0], extra: {}, mensaje: '', ocupadas: 14, tarifa: 55 };
+  componentDidMount() {
+    this.mq = matchMedia('(prefers-reduced-motion: reduce)');
+    this.reloj = setInterval(() => { if (this.state.auto && !this.mq.matches) this.setState({ h: (this.state.h + 1) % 4 }); }, 6000);
+  }
+  componentWillUnmount() { clearInterval(this.reloj); }
+  suave() { return matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'; }
+  mover(id, d) { const r = document.getElementById(id); if (r) r.scrollBy({ left: d * 407, behavior: this.suave() }); }
+  inclinar(e) {
+    if (e.pointerType !== 'mouse' || this.suave() === 'auto') return;
+    const c = e.currentTarget, r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
+    const v = { '--rx': -y * 11 + 'deg', '--ry': x * 13 + 'deg', '--fx': -x * 20 + 'px', '--fy': -y * 16 + 'px' };
+    for (const k in v) c.style.setProperty(k, v[k]);
+  }
+  soltar(e) { ['--rx', '--ry', '--fx', '--fy'].forEach((k) => e.currentTarget.style.removeProperty(k)); }
+  fondo(e) {
+    if (e.pointerType !== 'mouse' || this.suave() === 'auto') return;
+    const c = e.currentTarget, r = c.getBoundingClientRect();
+    c.style.setProperty('--px', -((e.clientX - r.left) / r.width - 0.5) * 34 + 'px');
+    c.style.setProperty('--py', -((e.clientY - r.top) / r.height - 0.5) * 22 + 'px');
+  }
+  ir(id) { const e = document.getElementById(id); if (e) e.scrollIntoView({ behavior: this.suave() }); }
+  renderVals() {
+    const s = this.state, tasa = Number(this.props.tasa ?? 600), comision = Number(this.props.comision ?? 10);
+    const n = (v, d) => v.toLocaleString('es-VE', { minimumFractionDigits: d, maximumFractionDigits: d, useGrouping: 'always' });
+    const usd = (v) => '$' + n(v, 0), bs = (v) => 'Bs. ' + n(v * tasa, 0);
+    const todos = PAQUETES.map((p, i) => {
+      const x = s.extra[i], votos = p.votos + (x ? 1 : 0);
+      const cats = p.cats.map((v, k) => (x ? (v * p.votos + x[k]) / votos : v));
+      const media = cats.reduce((a, b) => a + b, 0) / cats.length;
+      return { ...p, inclinar: (e) => this.inclinar(e), soltar: (e) => this.soltar(e), votos, duracion: p.dias + ' días, ' + p.noches + (p.noches === 1 ? ' noche' : ' noches'), nota: n(media, 1), pct: media * 20 + '%', barras: cats.map((v, k) => ({ nombre: CATS[k], valor: n(v, 1), ancho: v * 20 + '%' })),
+        plan: p.itin.map((t, k) => ({ n: k + 1, t })), ver: () => { this.setState({ i, listo: false, auto: false }); this.ir('viaje'); } };
+    });
+    const paquetes = todos.filter((p) => (!s.destino || p.lugar === s.destino) && (!s.plan || p.planes.includes(s.plan)) && p.usd <= Number(s.tope));
+    const sel = todos[s.i], movil = s.metodo === 'Pago móvil';
+    const avisos = { 'Pago móvil': usd(sel.usd) + ' a la tasa del día.', 'Zelle': 'Se verifica con la referencia del pago.', 'USDT': 'Se paga escaneando un código QR.', 'Tarjeta': 'Para quien viaja desde el exterior.' };
+    const llenas = s.mia.filter(Boolean), miMedia = llenas.length ? llenas.reduce((a, b) => a + b, 0) / llenas.length : 0;
+    return {
+      portada: todos.slice(0, 4).map((p, i) => ({ ...p, op: i === s.h ? 1 : 0, activo: i === s.h, borde: i === s.h ? '#FFC531' : '#ffffff', mostrar: () => this.setState({ h: i, auto: false }) })),
+      moverFondo: (e) => this.fondo(e), hero: todos[s.h], heroAtras: () => this.setState({ h: (s.h + 3) % 4, auto: false }), heroSigue: () => this.setState({ h: (s.h + 1) % 4, auto: false }),
+      pausar: () => this.setState({ auto: !s.auto }), textoPausa: s.auto ? 'Pausar carrusel' : 'Reanudar carrusel', iconoPausa: s.auto ? 'M4 3H7.500V15H4ZM10.500 3H14V15H10.500Z' : 'M5 2.500L15 9L5 15.500Z',
+      destino: s.destino, plan: s.plan, tope: s.tope,
+      ponDestino: (e) => this.setState({ destino: e.target.value }), ponPlan: (e) => this.setState({ plan: e.target.value }), ponTope: (e) => this.setState({ tope: e.target.value }),
+      buscar: () => this.ir('paquetes'), limpiar: () => this.setState({ destino: '', plan: '', tope: '9999' }), vacio: !paquetes.length, paquetes,
+      atras: () => this.mover('riel', -1), adelante: () => this.mover('riel', 1), resAtras: () => this.mover('resenas', -1), resSigue: () => this.mover('resenas', 1),
+      sel, metodos: Object.keys(avisos).map((m) => ({ nombre: m, activo: m === s.metodo, fondo: m === s.metodo ? '#1B1B1F' : '#EDEDF0', tinta: m === s.metodo ? '#ffffff' : '#1B1B1F', elegir: () => this.setState({ metodo: m, listo: false }) })),
+      gente: s.personas === 1 ? '1 persona' : s.personas + ' personas', menos: () => this.setState({ personas: Math.max(1, s.personas - 1), listo: false }), mas: () => this.setState({ personas: Math.min(12, s.personas + 1), listo: false }),
+      total: movil ? bs(sel.usd * s.personas) : usd(sel.usd * s.personas), parte: movil ? bs(sel.usd) : usd(sel.usd), aviso: avisos[s.metodo], reservar: () => this.setState({ listo: true }), listo: s.listo,
+      cal: todos[s.c], pestanas: todos.map((p, i) => ({ lugar: p.lugar, activo: i === s.c, fondo: i === s.c ? '#ffffff' : '#232A56', tinta: i === s.c ? '#14193A' : '#ffffff', elegir: () => this.setState({ c: i, mia: s.extra[i] || [0, 0, 0, 0, 0], mensaje: '' }) })),
+      filas: CATS.map((c, k) => ({ nombre: c, estrellas: [1, 2, 3, 4, 5].map((v) => ({ activo: s.mia[k] === v, color: v <= s.mia[k] ? '#F5A800' : '#D9D9DE', texto: c + ': ' + v + ' de 5', poner: () => this.setState({ mia: s.mia.map((a, j) => (j === k ? v : a)), mensaje: '' }) })) })),
+      miNota: miMedia ? n(miMedia, 1) : '', mensaje: s.mensaje,
+      publicar: () => { if (llenas.length < 5) this.setState({ mensaje: 'Califica los cinco puntos para publicar.' }); else this.setState({ extra: { ...s.extra, [s.c]: s.mia }, mensaje: 'Calificación publicada en ' + todos[s.c].lugar + '. Ya cuenta en la nota.' }); },
+      resenas: RESENAS.map((r) => ({ ...r, p: PAQUETES[r.i], lugar: PAQUETES[r.i].lugar })),
+      ocupadas: s.ocupadas, tarifa: s.tarifa, comision, ponOcupadas: (e) => this.setState({ ocupadas: Number(e.target.value) }), ponTarifa: (e) => this.setState({ tarifa: Number(e.target.value) }),
+      ganancia: usd(Math.round(s.ocupadas * s.tarifa * (1 - comision / 100)))
+    };
+  }
+}
+const app = new Component();
+app.props = { tasa: 600, comision: 10 }; // Bs. por dólar y % de comisión (valores de ejemplo)
+const raiz = document.getElementById('app'), plantilla = document.getElementById('plantilla').content;
+function pintar() { hijos(raiz, expandir(plantilla, app.renderVals(), [])); }
+pintar();
+app.componentDidMount();
+</script>
+</body>
+</html>
